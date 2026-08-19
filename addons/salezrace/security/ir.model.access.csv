@@ -10,3 +10,6 @@ salezrace_racer_access_pause,Pause on racer,model_salezrace_racer,salezrace.grou
 salezrace_pause_log_access_pause,Pause on pause log,model_salezrace_pause_log,salezrace.group_salezrace_pause,1,1,1,1
 salezrace_checkpoint_access_manager,Manager on checkpoint,model_salezrace_checkpoint,salezrace.group_salezrace_manager,1,1,1,1
 salezrace_checkpoint_access_pause,Pause on checkpoint,model_salezrace_checkpoint,salezrace.group_salezrace_pause,1,0,0,0
+
+salezrace_race_config_access_manager,Race config on config,model_salezrace_race_config,salezrace.group_salezrace_manager,1,1,1,1
+salezrace_age_bucket_access_manager,Age bucket on age bucket,model_salezrace_age_bucket,salezrace.group_salezrace_manager,1,1,1,1

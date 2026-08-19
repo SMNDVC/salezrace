@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="race_config_default" model="salezrace.race.config">
+            <field name="name">Default</field>
+            <field name="revision">1</field>
+        </record>
+
+        <!-- Default buckets (codes are fixed; manager changes age ranges + labels) -->
+        <record id="age_bucket_u6" model="salezrace.age.bucket">
+            <field name="config_id" ref="salezrace.race_config_default"/>
+            <field name="sequence">1</field>
+            <field name="code">U6</field>
+            <field name="age_from">0</field>
+            <field name="age_to">5</field>
+            <field name="dashboard_label">&lt; 6</field>
+        </record>
+
+        <record id="age_bucket_6" model="salezrace.age.bucket">
+            <field name="config_id" ref="salezrace.race_config_default"/>
+            <field name="sequence">2</field>
+            <field name="code">6</field>
+            <field name="age_from">6</field>
+            <field name="age_to">9</field>
+            <field name="dashboard_label">6-9</field>
+        </record>
+
+        <record id="age_bucket_10" model="salezrace.age.bucket">
+            <field name="config_id" ref="salezrace.race_config_default"/>
+            <field name="sequence">3</field>
+            <field name="code">10</field>
+            <field name="age_from">10</field>
+            <field name="age_to">13</field>
+            <field name="dashboard_label">10-13</field>
+        </record>
+
+        <record id="age_bucket_14" model="salezrace.age.bucket">
+            <field name="config_id" ref="salezrace.race_config_default"/>
+            <field name="sequence">4</field>
+            <field name="code">14</field>
+            <field name="age_from">14</field>
+            <field name="age_to">17</field>
+            <field name="dashboard_label">14-17</field>
+        </record>
+
+        <record id="age_bucket_18" model="salezrace.age.bucket">
+            <field name="config_id" ref="salezrace.race_config_default"/>
+            <field name="sequence">5</field>
+            <field name="code">18</field>
+            <field name="age_from">18</field>
+            <field name="age_to">30</field>
+            <field name="dashboard_label">18-30</field>
+        </record>
+
+        <record id="age_bucket_31" model="salezrace.age.bucket">
+            <field name="config_id" ref="salezrace.race_config_default"/>
+            <field name="sequence">6</field>
+            <field name="code">31</field>
+            <field name="age_from">31</field>
+            <field name="age_to">44</field>
+            <field name="dashboard_label">31-44</field>
+        </record>
+
+        <record id="age_bucket_45" model="salezrace.age.bucket">
+            <field name="config_id" ref="salezrace.race_config_default"/>
+            <field name="sequence">7</field>
+            <field name="code">45</field>
+            <field name="age_from">45</field>
+            <field name="dashboard_label">45+</field>
+        </record>
+    </data>
+</odoo>
+

@@ -12,6 +12,7 @@
         "security/salezrace_security.xml",
         "security/ir.model.access.csv",
         "data/cron.xml",
+        "data/race_config_data.xml",
         "data/checkpoint_data.xml",
         "report/paperformat.xml",
         "report/report_actions.xml",
@@ -20,6 +21,7 @@
         "views/racer_time_wizard_views.xml",
         "views/pause_log_views.xml",
         "views/menu_and_actions.xml",
+        "views/race_config_views.xml",
         "views/hide_apps.xml",
     ],
     "assets": {

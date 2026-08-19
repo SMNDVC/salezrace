@@ -22,6 +22,12 @@ class SalezRaceRacer(models.Model):
     gender: fields.Selection = fields.Selection(
         selection=[("male", "Male"), ("female", "Female")], required=True
     )
+
+    # Internal: forces category recompute after manager edits age buckets in configuration.
+    bucket_config_revision = fields.Integer(
+        default=0,
+        index=True,
+    )
     # 0 = unassigned; positive integers are real race numbers
     racer_no: fields.Integer = fields.Integer(
         default=0,
@@ -96,11 +102,28 @@ class SalezRaceRacer(models.Model):
         help="Computed race category like MU6, M6, M10... or FU6, F6, F10... based on age and gender.",
     )
 
-    @api.depends("age", "gender")
+    @api.depends("age", "gender", "bucket_config_revision")
     def _compute_category(self):
+        config = self.env["salezrace.race.config"].search([], limit=1)
+        buckets = config.age_bucket_ids.sorted("sequence") if config else []
+
         def bucket(age: int) -> str | None:
             if age is None:
                 return None
+
+            # Config-driven bucketing (manager-editable)
+            if buckets:
+                for b in buckets:
+                    age_to = b.age_to
+                    if age_to not in (None, False, 0):
+                        if b.age_from <= age <= age_to:
+                            return b.code
+                    else:
+                        if age >= b.age_from:
+                            return b.code
+                return None
+
+            # Fallback to legacy defaults (should disappear once config is installed)
             if age < 6:
                 return "U6"
             if 6 <= age <= 9:
@@ -494,15 +517,19 @@ class SalezRaceRacer(models.Model):
             ("M45", "F45"),
         ]
 
+        # Legacy defaults (also used when config is partially edited)
         category_ages = {
-            'U6': '< 6',
-            '6': '6-9',
-            '10': '10-13',
-            '14': '14-17',
-            '18': '18-30',
-            '31': '31-44',
-            '45': '45+',
+            "U6": "< 6",
+            "6": "6-9",
+            "10": "10-13",
+            "14": "14-17",
+            "18": "18-30",
+            "31": "31-44",
+            "45": "45+",
         }
+        config = self.env["salezrace.race.config"].search([], limit=1)
+        if config and config.age_bucket_ids:
+            category_ages.update({b.code: b.dashboard_label for b in config.age_bucket_ids})
 
         category_pairs = []
         for male_cat, female_cat in category_pair_order:
@@ -515,8 +542,8 @@ class SalezRaceRacer(models.Model):
                 female_racers.append({})
             
             category_pairs.append({
-                'male': { 'category': male_cat, 'racers': male_racers, 'age_range': category_ages[male_cat[1:]] },
-                'female': { 'category': female_cat, 'racers': female_racers, 'age_range': category_ages[female_cat[1:]] },
+                'male': { 'category': male_cat, 'racers': male_racers, 'age_range': category_ages.get(male_cat[1:], '') },
+                'female': { 'category': female_cat, 'racers': female_racers, 'age_range': category_ages.get(female_cat[1:], '') },
             })
 
         return category_pairs

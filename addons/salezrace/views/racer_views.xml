@@ -52,26 +52,6 @@
         </field>
     </record>
 
-    <!-- =========================================================
-         Users Form: Role selector placement
-         (Do NOT set groups_id on inherited view records)
-    ========================================================== -->
-    <record id="res_users_view_form_salezrace_role" model="ir.ui.view">
-        <field name="name">res.users.form.salezrace.role</field>
-        <field name="model">res.users</field>
-        <field name="inherit_id" ref="base.view_users_form"/>
-        <field name="priority">20</field>
-        <field name="arch" type="xml">
-            <xpath expr="//sheet/notebook/page[@name='access_rights']" position="inside">
-                <group string="SalezRace">
-                    <group string="SalezRace">
-                        <field name="salezrace_role" widget="selection"/>
-                    </group>
-                </group>
-            </xpath>
-        </field>
-    </record>
-
     <record id="view_salezrace_racer_search" model="ir.ui.view">
         <field name="name">salezrace.racer.search</field>
         <field name="model">salezrace.racer</field>

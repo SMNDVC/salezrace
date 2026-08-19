@@ -8,3 +8,11 @@ class SalezRaceCheckpoint(models.Model):
 
     name = fields.Char(required=True)
     sequence = fields.Integer(default=10)
+
+    config_id = fields.Many2one(
+        "salezrace.race.config",
+        string="Configuration",
+        ondelete="set null",
+        index=True,
+        default=lambda self: self.env["salezrace.race.config"].get_active().id,
+    )
