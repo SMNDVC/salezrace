@@ -13,3 +13,5 @@ salezrace_checkpoint_access_pause,Pause on checkpoint,model_salezrace_checkpoint
 
 salezrace_race_config_access_manager,Race config on config,model_salezrace_race_config,salezrace.group_salezrace_manager,1,1,1,1
 salezrace_age_bucket_access_manager,Age bucket on age bucket,model_salezrace_age_bucket,salezrace.group_salezrace_manager,1,1,1,1
+salezrace_email_access_registration,Registration on email,model_salezrace_email,salezrace.group_salezrace_registration,1,1,1,0
+salezrace_email_access_manager,Manager on email,model_salezrace_email,salezrace.group_salezrace_manager,1,1,1,1

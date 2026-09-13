@@ -14,6 +14,7 @@
                 <field name="category"/>
                 <field name="email"
                     string="Contact Address (Email)"
+                    widget="salezrace_email_autocomplete"
                     groups="salezrace.group_salezrace_registration,salezrace.group_salezrace_manager"/>
 
                 <!-- Buttons remain; visibility can still be limited per button -->

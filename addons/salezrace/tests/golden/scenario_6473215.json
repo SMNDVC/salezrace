@@ -1,0 +1,720 @@
+{
+  "age0_category": null,
+  "category_probe": [
+    {
+      "age": 3,
+      "category": "MU6",
+      "gender": "male"
+    },
+    {
+      "age": 3,
+      "category": "FU6",
+      "gender": "female"
+    },
+    {
+      "age": 5,
+      "category": "MU6",
+      "gender": "male"
+    },
+    {
+      "age": 5,
+      "category": "FU6",
+      "gender": "female"
+    },
+    {
+      "age": 6,
+      "category": "M6",
+      "gender": "male"
+    },
+    {
+      "age": 6,
+      "category": "F6",
+      "gender": "female"
+    },
+    {
+      "age": 9,
+      "category": "M6",
+      "gender": "male"
+    },
+    {
+      "age": 9,
+      "category": "F6",
+      "gender": "female"
+    },
+    {
+      "age": 10,
+      "category": "M10",
+      "gender": "male"
+    },
+    {
+      "age": 10,
+      "category": "F10",
+      "gender": "female"
+    },
+    {
+      "age": 13,
+      "category": "M10",
+      "gender": "male"
+    },
+    {
+      "age": 13,
+      "category": "F10",
+      "gender": "female"
+    },
+    {
+      "age": 14,
+      "category": "M14",
+      "gender": "male"
+    },
+    {
+      "age": 14,
+      "category": "F14",
+      "gender": "female"
+    },
+    {
+      "age": 17,
+      "category": "M14",
+      "gender": "male"
+    },
+    {
+      "age": 17,
+      "category": "F14",
+      "gender": "female"
+    },
+    {
+      "age": 18,
+      "category": "M18",
+      "gender": "male"
+    },
+    {
+      "age": 18,
+      "category": "F18",
+      "gender": "female"
+    },
+    {
+      "age": 30,
+      "category": "M18",
+      "gender": "male"
+    },
+    {
+      "age": 30,
+      "category": "F18",
+      "gender": "female"
+    },
+    {
+      "age": 31,
+      "category": "M31",
+      "gender": "male"
+    },
+    {
+      "age": 31,
+      "category": "F31",
+      "gender": "female"
+    },
+    {
+      "age": 44,
+      "category": "M31",
+      "gender": "male"
+    },
+    {
+      "age": 44,
+      "category": "F31",
+      "gender": "female"
+    },
+    {
+      "age": 45,
+      "category": "M45",
+      "gender": "male"
+    },
+    {
+      "age": 45,
+      "category": "F45",
+      "gender": "female"
+    },
+    {
+      "age": 70,
+      "category": "M45",
+      "gender": "male"
+    },
+    {
+      "age": 70,
+      "category": "F45",
+      "gender": "female"
+    },
+    {
+      "age": 100,
+      "category": "M45",
+      "gender": "male"
+    },
+    {
+      "age": 100,
+      "category": "F45",
+      "gender": "female"
+    }
+  ],
+  "cron_result": {
+    "closed_kept": true,
+    "fresh_kept": true,
+    "stale_gone": true
+  },
+  "dashboard": [
+    {
+      "female": {
+        "age_range": "< 6",
+        "category": "FU6",
+        "racers": [
+          {
+            "age": 5,
+            "final_time": "14:07",
+            "first_name": "R01",
+            "last_name": "Race",
+            "overall_rank": 0
+          },
+          {
+            "age": 3,
+            "final_time": "16:45",
+            "first_name": "R15",
+            "last_name": "Race",
+            "overall_rank": 0
+          },
+          {}
+        ]
+      },
+      "male": {
+        "age_range": "< 6",
+        "category": "MU6",
+        "racers": [
+          {
+            "age": 3,
+            "final_time": "14:30",
+            "first_name": "R00",
+            "last_name": "Race",
+            "overall_rank": 0
+          },
+          {
+            "age": 5,
+            "final_time": "16:52",
+            "first_name": "R16",
+            "last_name": "Race",
+            "overall_rank": 0
+          },
+          {}
+        ]
+      }
+    },
+    {
+      "female": {
+        "age_range": "6-9",
+        "category": "F6",
+        "racers": [
+          {
+            "age": 9,
+            "final_time": "13:21",
+            "first_name": "R03",
+            "last_name": "Race",
+            "overall_rank": 2
+          },
+          {
+            "age": 6,
+            "final_time": "16:59",
+            "first_name": "R17",
+            "last_name": "Race",
+            "overall_rank": 0
+          },
+          {}
+        ]
+      },
+      "male": {
+        "age_range": "6-9",
+        "category": "M6",
+        "racers": [
+          {
+            "age": 6,
+            "final_time": "13:44",
+            "first_name": "R02",
+            "last_name": "Race",
+            "overall_rank": 3
+          },
+          {
+            "age": 9,
+            "final_time": "17:06",
+            "first_name": "R18",
+            "last_name": "Race",
+            "overall_rank": 0
+          },
+          {}
+        ]
+      }
+    },
+    {
+      "female": {
+        "age_range": "10-13",
+        "category": "F10",
+        "racers": [
+          {
+            "age": 13,
+            "final_time": "15:35",
+            "first_name": "R05",
+            "last_name": "Race",
+            "overall_rank": 0
+          },
+          {
+            "age": 10,
+            "final_time": "17:13",
+            "first_name": "R19",
+            "last_name": "Race",
+            "overall_rank": 0
+          },
+          {}
+        ]
+      },
+      "male": {
+        "age_range": "10-13",
+        "category": "M10",
+        "racers": [
+          {
+            "age": 10,
+            "final_time": "12:58",
+            "first_name": "R04",
+            "last_name": "Race",
+            "overall_rank": 1
+          },
+          {},
+          {}
+        ]
+      }
+    },
+    {
+      "female": {
+        "age_range": "14-17",
+        "category": "F14",
+        "racers": [
+          {
+            "age": 17,
+            "final_time": "15:49",
+            "first_name": "R07",
+            "last_name": "Race",
+            "overall_rank": 0
+          },
+          {},
+          {}
+        ]
+      },
+      "male": {
+        "age_range": "14-17",
+        "category": "M14",
+        "racers": [
+          {
+            "age": 14,
+            "final_time": "15:12",
+            "first_name": "R06",
+            "last_name": "Race",
+            "overall_rank": 0
+          },
+          {},
+          {}
+        ]
+      }
+    },
+    {
+      "female": {
+        "age_range": "18-30",
+        "category": "F18",
+        "racers": [
+          {
+            "age": 30,
+            "final_time": "16:03",
+            "first_name": "R09",
+            "last_name": "Race",
+            "overall_rank": 0
+          },
+          {},
+          {}
+        ]
+      },
+      "male": {
+        "age_range": "18-30",
+        "category": "M18",
+        "racers": [
+          {
+            "age": 18,
+            "final_time": "15:56",
+            "first_name": "R08",
+            "last_name": "Race",
+            "overall_rank": 0
+          },
+          {},
+          {}
+        ]
+      }
+    },
+    {
+      "female": {
+        "age_range": "31-44",
+        "category": "F31",
+        "racers": [
+          {
+            "age": 44,
+            "final_time": "16:17",
+            "first_name": "R11",
+            "last_name": "Race",
+            "overall_rank": 0
+          },
+          {},
+          {}
+        ]
+      },
+      "male": {
+        "age_range": "31-44",
+        "category": "M31",
+        "racers": [
+          {
+            "age": 31,
+            "final_time": "16:10",
+            "first_name": "R10",
+            "last_name": "Race",
+            "overall_rank": 0
+          },
+          {},
+          {}
+        ]
+      }
+    },
+    {
+      "female": {
+        "age_range": "45+",
+        "category": "F45",
+        "racers": [
+          {
+            "age": 70,
+            "final_time": "16:31",
+            "first_name": "R13",
+            "last_name": "Race",
+            "overall_rank": 0
+          },
+          {},
+          {}
+        ]
+      },
+      "male": {
+        "age_range": "45+",
+        "category": "M45",
+        "racers": [
+          {
+            "age": 45,
+            "final_time": "16:24",
+            "first_name": "R12",
+            "last_name": "Race",
+            "overall_rank": 0
+          },
+          {
+            "age": 100,
+            "final_time": "16:38",
+            "first_name": "R14",
+            "last_name": "Race",
+            "overall_rank": 0
+          },
+          {}
+        ]
+      }
+    }
+  ],
+  "finish_log_after": {
+    "assigned": true,
+    "racer_final_time": "17:45",
+    "racer_finish_time": "2026-08-19 08:17:45"
+  },
+  "finish_log_before": {
+    "age": 25,
+    "assigned": false,
+    "first_name": "FL",
+    "gender": "male",
+    "last_name": "One",
+    "resolves_racer": true
+  },
+  "finish_log_unknown_resolves": false,
+  "name_search_num": [
+    "R00 Race (#12)",
+    "R12 Race (#24)"
+  ],
+  "name_search_race": [
+    "R00 Race (#12)",
+    "R01 Race (#13)",
+    "R02 Race (#14)",
+    "R03 Race (#15)",
+    "R04 Race (#16)",
+    "R05 Race (#17)",
+    "R06 Race (#18)",
+    "R07 Race (#19)",
+    "R08 Race (#20)",
+    "R09 Race (#21)",
+    "R10 Race (#22)",
+    "R11 Race (#23)",
+    "R12 Race (#24)",
+    "R13 Race (#25)",
+    "R14 Race (#26)",
+    "R15 Race (#27)",
+    "R16 Race (#28)",
+    "R17 Race (#29)",
+    "R18 Race (#30)",
+    "R19 Race (#31)"
+  ],
+  "next_after_max": 8,
+  "next_max_batch": [
+    9,
+    10,
+    11
+  ],
+  "numbering_result": [
+    {
+      "first_name": "N1",
+      "racer_no": 5
+    },
+    {
+      "first_name": "N2",
+      "racer_no": 1
+    },
+    {
+      "first_name": "N3",
+      "racer_no": 3
+    },
+    {
+      "first_name": "N4",
+      "racer_no": 2
+    },
+    {
+      "first_name": "N5",
+      "racer_no": 4
+    },
+    {
+      "first_name": "N6",
+      "racer_no": 6
+    },
+    {
+      "first_name": "N7",
+      "racer_no": 7
+    }
+  ],
+  "race_snapshot": [
+    {
+      "age": 3,
+      "category": "MU6",
+      "final_time": "14:30",
+      "first_name": "R00",
+      "gender": "male",
+      "name_get": "R00 Race (#12)",
+      "racer_no": 12,
+      "search_key": "R00, Race, 3, Male, #12",
+      "total_pause_time": 30.0
+    },
+    {
+      "age": 5,
+      "category": "FU6",
+      "final_time": "14:07",
+      "first_name": "R01",
+      "gender": "female",
+      "name_get": "R01 Race (#13)",
+      "racer_no": 13,
+      "search_key": "R01, Race, 5, Female, #13",
+      "total_pause_time": 60.0
+    },
+    {
+      "age": 6,
+      "category": "M6",
+      "final_time": "13:44",
+      "first_name": "R02",
+      "gender": "male",
+      "name_get": "R02 Race (#14)",
+      "racer_no": 14,
+      "search_key": "R02, Race, 6, Male, #14",
+      "total_pause_time": 90.0
+    },
+    {
+      "age": 9,
+      "category": "F6",
+      "final_time": "13:21",
+      "first_name": "R03",
+      "gender": "female",
+      "name_get": "R03 Race (#15)",
+      "racer_no": 15,
+      "search_key": "R03, Race, 9, Female, #15",
+      "total_pause_time": 120.0
+    },
+    {
+      "age": 10,
+      "category": "M10",
+      "final_time": "12:58",
+      "first_name": "R04",
+      "gender": "male",
+      "name_get": "R04 Race (#16)",
+      "racer_no": 16,
+      "search_key": "R04, Race, 10, Male, #16",
+      "total_pause_time": 150.0
+    },
+    {
+      "age": 13,
+      "category": "F10",
+      "final_time": "15:35",
+      "first_name": "R05",
+      "gender": "female",
+      "name_get": "R05 Race (#17)",
+      "racer_no": 17,
+      "search_key": "R05, Race, 13, Female, #17",
+      "total_pause_time": 0.0
+    },
+    {
+      "age": 14,
+      "category": "M14",
+      "final_time": "15:12",
+      "first_name": "R06",
+      "gender": "male",
+      "name_get": "R06 Race (#18)",
+      "racer_no": 18,
+      "search_key": "R06, Race, 14, Male, #18",
+      "total_pause_time": 30.0
+    },
+    {
+      "age": 17,
+      "category": "F14",
+      "final_time": "15:49",
+      "first_name": "R07",
+      "gender": "female",
+      "name_get": "R07 Race (#19)",
+      "racer_no": 19,
+      "search_key": "R07, Race, 17, Female, #19",
+      "total_pause_time": 0.0
+    },
+    {
+      "age": 18,
+      "category": "M18",
+      "final_time": "15:56",
+      "first_name": "R08",
+      "gender": "male",
+      "name_get": "R08 Race (#20)",
+      "racer_no": 20,
+      "search_key": "R08, Race, 18, Male, #20",
+      "total_pause_time": 0.0
+    },
+    {
+      "age": 30,
+      "category": "F18",
+      "final_time": "16:03",
+      "first_name": "R09",
+      "gender": "female",
+      "name_get": "R09 Race (#21)",
+      "racer_no": 21,
+      "search_key": "R09, Race, 30, Female, #21",
+      "total_pause_time": 0.0
+    },
+    {
+      "age": 31,
+      "category": "M31",
+      "final_time": "16:10",
+      "first_name": "R10",
+      "gender": "male",
+      "name_get": "R10 Race (#22)",
+      "racer_no": 22,
+      "search_key": "R10, Race, 31, Male, #22",
+      "total_pause_time": 0.0
+    },
+    {
+      "age": 44,
+      "category": "F31",
+      "final_time": "16:17",
+      "first_name": "R11",
+      "gender": "female",
+      "name_get": "R11 Race (#23)",
+      "racer_no": 23,
+      "search_key": "R11, Race, 44, Female, #23",
+      "total_pause_time": 0.0
+    },
+    {
+      "age": 45,
+      "category": "M45",
+      "final_time": "16:24",
+      "first_name": "R12",
+      "gender": "male",
+      "name_get": "R12 Race (#24)",
+      "racer_no": 24,
+      "search_key": "R12, Race, 45, Male, #24",
+      "total_pause_time": 0.0
+    },
+    {
+      "age": 70,
+      "category": "F45",
+      "final_time": "16:31",
+      "first_name": "R13",
+      "gender": "female",
+      "name_get": "R13 Race (#25)",
+      "racer_no": 25,
+      "search_key": "R13, Race, 70, Female, #25",
+      "total_pause_time": 0.0
+    },
+    {
+      "age": 100,
+      "category": "M45",
+      "final_time": "16:38",
+      "first_name": "R14",
+      "gender": "male",
+      "name_get": "R14 Race (#26)",
+      "racer_no": 26,
+      "search_key": "R14, Race, 100, Male, #26",
+      "total_pause_time": 0.0
+    },
+    {
+      "age": 3,
+      "category": "FU6",
+      "final_time": "16:45",
+      "first_name": "R15",
+      "gender": "female",
+      "name_get": "R15 Race (#27)",
+      "racer_no": 27,
+      "search_key": "R15, Race, 3, Female, #27",
+      "total_pause_time": 0.0
+    },
+    {
+      "age": 5,
+      "category": "MU6",
+      "final_time": "16:52",
+      "first_name": "R16",
+      "gender": "male",
+      "name_get": "R16 Race (#28)",
+      "racer_no": 28,
+      "search_key": "R16, Race, 5, Male, #28",
+      "total_pause_time": 0.0
+    },
+    {
+      "age": 6,
+      "category": "F6",
+      "final_time": "16:59",
+      "first_name": "R17",
+      "gender": "female",
+      "name_get": "R17 Race (#29)",
+      "racer_no": 29,
+      "search_key": "R17, Race, 6, Female, #29",
+      "total_pause_time": 0.0
+    },
+    {
+      "age": 9,
+      "category": "M6",
+      "final_time": "17:06",
+      "first_name": "R18",
+      "gender": "male",
+      "name_get": "R18 Race (#30)",
+      "racer_no": 30,
+      "search_key": "R18, Race, 9, Male, #30",
+      "total_pause_time": 0.0
+    },
+    {
+      "age": 10,
+      "category": "F10",
+      "final_time": "17:13",
+      "first_name": "R19",
+      "gender": "female",
+      "name_get": "R19 Race (#31)",
+      "racer_no": 31,
+      "search_key": "R19, Race, 10, Female, #31",
+      "total_pause_time": 0.0
+    }
+  ]
+}

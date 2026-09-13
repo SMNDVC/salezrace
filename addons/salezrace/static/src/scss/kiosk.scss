@@ -1,0 +1,138 @@
+// Kiosk screen — designed for iPad landscape near the start line.
+// The kiosk client action fills the entire viewport with high-contrast
+// text so it is readable at a distance. Sizes are clamped with vw so
+// nothing overflows on narrow / portrait screens.
+
+.o_salezrace_kiosk {
+    position: fixed;
+    inset: 0;
+    // Sit above the Odoo navbar/action manager so the iPad shows nothing else.
+    z-index: 1050;
+    background: #0b0d10;
+    color: #f5f7fa;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background-color 0.3s ease;
+
+    // Phase tints
+    &.is-idle       { background: #0b0d10; }
+    &.is-racer      { background: #123049; }
+    &.is-countdown  { background: #b26a00; }
+    &.is-final-tick { background: #b22a00; }
+    &.is-started    { background: #0f7a2a; }
+    &.is-cancelled  { background: #3a3f47; }
+
+    .kiosk-center {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: center;
+        max-width: 100%;
+    }
+
+    .kiosk-hint {
+        font-size: unquote("min(12vh, 8vw)");
+        line-height: 1.1;
+        opacity: 0.9;
+        cursor: pointer;
+    }
+
+    // Racer ready
+    .kiosk-racer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        max-width: 100%;
+
+        .kiosk-number {
+            font-size: unquote("min(24vh, 18vw)");
+            line-height: 1;
+            color: #ffd166;
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+        }
+        .kiosk-name {
+            font-size: unquote("min(12vh, 9vw)");
+            line-height: 1.1;
+            text-transform: uppercase;
+            max-width: 95vw;
+            overflow-wrap: break-word;
+        }
+        .kiosk-category {
+            font-size: unquote("min(6vh, 4.5vw)");
+            font-weight: 400;
+            opacity: 0.85;
+        }
+        .kiosk-status {
+            font-size: unquote("min(7vh, 5vw)");
+            margin-top: 1.5rem;
+            opacity: 0.9;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+        }
+    }
+
+    // Countdown
+    .kiosk-countdown {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        max-width: 100%;
+
+        .kiosk-digit {
+            font-size: unquote("min(70vh, 45vw)");
+            line-height: 0.95;
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 0 60px rgba(0, 0, 0, 0.45);
+        }
+        .kiosk-status {
+            font-size: unquote("min(6vh, 4.5vw)");
+            opacity: 0.85;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+        }
+    }
+
+    // Started (GO!)
+    .kiosk-started {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        max-width: 100%;
+
+        .kiosk-go {
+            font-size: unquote("min(30vh, 17vw)");
+            line-height: 1;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+            text-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+        }
+    }
+
+    .kiosk-cancelled {
+        font-size: unquote("min(18vh, 12vw)");
+        letter-spacing: 0.1em;
+    }
+
+    .kiosk-racer-mini {
+        font-size: unquote("min(5vh, 4vw)");
+        opacity: 0.9;
+
+        .kiosk-name-mini {
+            margin-left: 0.75rem;
+            font-weight: 400;
+        }
+    }
+}
+

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="salezrace.KioskClientAction">
+        <div class="o_salezrace_kiosk"
+             t-att-class="{
+                 'is-idle': state.phase === 'idle',
+                 'is-racer': state.phase === 'racer',
+                 'is-countdown': state.phase === 'countdown',
+                 'is-final-tick': state.phase === 'countdown' and state.seconds &lt;= 1,
+                 'is-started': state.phase === 'started',
+                 'is-cancelled': state.phase === 'cancelled',
+             }">
+            <!-- Idle -->
+            <t t-if="state.phase === 'idle'">
+                <div class="kiosk-center">
+                    <div class="kiosk-hint" t-on-click="onHintClick">Čaká sa na bežca</div>
+                </div>
+            </t>
+
+            <!-- Racer loaded (ready) -->
+            <t t-if="state.phase === 'racer'">
+                <div class="kiosk-racer">
+                    <div class="kiosk-number">
+                        <t t-if="state.racer and state.racer.racer_no">#<t t-esc="state.racer.racer_no"/></t>
+                    </div>
+                    <div class="kiosk-name">
+                        <t t-esc="((state.racer &amp;&amp; state.racer.first_name) || '') + ' ' + ((state.racer &amp;&amp; state.racer.last_name) || '')"/>
+                    </div>
+                    <div class="kiosk-category">
+                        Kategória: <t t-esc="(state.racer &amp;&amp; state.racer.category) || '–'"/>
+                    </div>
+                    <div class="kiosk-status">Pripraviť sa</div>
+                </div>
+            </t>
+
+            <!-- Countdown -->
+            <t t-if="state.phase === 'countdown'">
+                <div class="kiosk-countdown">
+                    <div class="kiosk-racer-mini">
+                        <t t-if="state.racer and state.racer.racer_no">#<t t-esc="state.racer.racer_no"/></t>
+                        <span class="kiosk-name-mini">
+                            <t t-esc="((state.racer &amp;&amp; state.racer.first_name) || '') + ' ' + ((state.racer &amp;&amp; state.racer.last_name) || '')"/>
+                        </span>
+                    </div>
+                    <div class="kiosk-digit"><t t-esc="state.seconds"/></div>
+                    <div class="kiosk-status">Pozor…</div>
+                </div>
+            </t>
+
+            <!-- Started -->
+            <t t-if="state.phase === 'started'">
+                <div class="kiosk-started">
+                    <div class="kiosk-go">ŠTART!</div>
+                    <div class="kiosk-racer-mini">
+                        <t t-if="state.racer and state.racer.racer_no">#<t t-esc="state.racer.racer_no"/></t>
+                        <span class="kiosk-name-mini">
+                            <t t-esc="((state.racer &amp;&amp; state.racer.first_name) || '') + ' ' + ((state.racer &amp;&amp; state.racer.last_name) || '')"/>
+                        </span>
+                    </div>
+                </div>
+            </t>
+
+            <!-- Cancelled -->
+            <t t-if="state.phase === 'cancelled'">
+                <div class="kiosk-center">
+                    <div class="kiosk-cancelled">Zrušené</div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

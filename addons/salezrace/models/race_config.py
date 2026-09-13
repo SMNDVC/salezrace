@@ -12,6 +12,12 @@ class SalezRaceRaceConfig(models.Model):
     name = fields.Char(required=True, default="SalezRace Configuration")
     revision = fields.Integer(default=1)
 
+    countdown_seconds = fields.Integer(
+        default=5,
+        required=True,
+        help="Kiosk start countdown length in seconds (1-60).",
+    )
+
     age_bucket_ids = fields.One2many(
         "salezrace.age.bucket",
         "config_id",
@@ -33,6 +39,29 @@ class SalezRaceRaceConfig(models.Model):
         We keep it simple for now: first record wins. Default is seeded at install/upgrade.
         """
         return self.search([], limit=1)
+
+    @api.model
+    def action_open_config(self):
+        """Open the singleton configuration form. Create it if missing."""
+        rec = self.get_active()
+        if not rec:
+            rec = self.create({"name": "Default"})
+        view = self.env.ref("salezrace.view_salezrace_race_config_form")
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Configuration"),
+            "res_model": self._name,
+            "res_id": rec.id,
+            "view_mode": "form",
+            "view_id": view.id,
+            "target": "current",
+        }
+
+    @api.constrains("countdown_seconds")
+    def _check_countdown_seconds(self):
+        for rec in self:
+            if rec.countdown_seconds < 1 or rec.countdown_seconds > 60:
+                raise ValidationError(_("Countdown must be between 1 and 60 seconds."))
 
     def _bump_racer_category_revision(self) -> None:
         """Force recompute of stored `salezrace.racer.category` after bucket edit."""

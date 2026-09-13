@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 {
     "name": "SalezRace",
-    "version": "17.0.1.0.0",
+    "version": "17.0.1.1.0",
     "category": "Tools",
     "summary": "Simple race organizer: Registration, Start, Finish",
     "description": "Register racers, start them, and log/assign finish times.",
     "author": "Your Company",
     "license": "LGPL-3",
-    "depends": ["base", "web", "mail"],
+    "depends": ["base", "web", "mail", "bus"],
+    "post_init_hook": "post_init_hook",
     "data": [
         "security/salezrace_security.xml",
         "security/ir.model.access.csv",
@@ -35,6 +36,11 @@
             "salezrace/static/src/xml/pause_client_action.xml",
             "salezrace/static/src/js/dashboard_client_action.js",
             "salezrace/static/src/xml/dashboard_client_action.xml",
+            "salezrace/static/src/js/email_autocomplete_field.js",
+            "salezrace/static/src/xml/email_autocomplete_field.xml",
+            "salezrace/static/src/js/kiosk_client_action.js",
+            "salezrace/static/src/xml/kiosk_client_action.xml",
+            "salezrace/static/src/scss/kiosk.scss",
 
         ],
     },

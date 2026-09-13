@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="salezrace.EmailAutocompleteField">
+        <t t-if="props.readonly">
+            <span t-esc="value"/>
+        </t>
+        <t t-else="">
+            <AutoComplete
+                value="value"
+                placeholder="props.placeholder or ''"
+                sources="sources"
+                autoSelect="false"
+                dropdown="true"
+                onSelect.bind="onSelect"
+                onChange.bind="onChange"
+            />
+        </t>
+    </t>
+</templates>

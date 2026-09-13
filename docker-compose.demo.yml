@@ -1,0 +1,74 @@
+services:
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - salezrace-db-data:/var/lib/postgresql/data/pgdata
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks:
+      - internal
+
+  odoo:
+    image: odoo:17.0
+    container_name: salezrace-odoo
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - salezrace-web-data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons
+      - ./deploy/odoo.conf:/etc/odoo/odoo.conf:ro
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+    networks:
+      - internal
+      - traefik
+    labels:
+      - "traefik.enable=true"
+      - "custom.label=custom-value"
+      - "traefik.docker.network=gitlab_backend"
+      - "traefik.http.middlewares.salezrace-gzip.compress=true"
+      - "traefik.http.middlewares.salezrace-https.redirectscheme.scheme=https"
+      # --- HTTP → HTTPS (both hosts) ---
+      - "traefik.http.routers.salezrace-http.entrypoints=web"
+      - "traefik.http.routers.salezrace-http.middlewares=salezrace-https"
+      - "traefik.http.routers.salezrace-http.rule=Host(`salezrace.dovicovic.com`) || Host(`salezrace.trnavka.sk`)"
+      - "traefik.http.routers.salezrace-http.service=salezrace"
+      # --- HTTPS dovicovic (own cert; works once DNS is here) ---
+      - "traefik.http.routers.salezrace-dovicovic.entrypoints=websecure"
+      - "traefik.http.routers.salezrace-dovicovic.rule=Host(`salezrace.dovicovic.com`)"
+      - "traefik.http.routers.salezrace-dovicovic.service=salezrace"
+      - "traefik.http.routers.salezrace-dovicovic.tls=true"
+      - "traefik.http.routers.salezrace-dovicovic.tls.certresolver=leresolver"
+      - "traefik.http.routers.salezrace-dovicovic.middlewares=salezrace-gzip"
+      # --- HTTPS trnavka (own cert; needs DNS A → this server) ---
+      - "traefik.http.routers.salezrace-trnavka.entrypoints=websecure"
+      - "traefik.http.routers.salezrace-trnavka.rule=Host(`salezrace.trnavka.sk`)"
+      - "traefik.http.routers.salezrace-trnavka.service=salezrace"
+      - "traefik.http.routers.salezrace-trnavka.tls=true"
+      - "traefik.http.routers.salezrace-trnavka.tls.certresolver=leresolver"
+      - "traefik.http.routers.salezrace-trnavka.middlewares=salezrace-gzip"
+      - "traefik.http.services.salezrace.loadbalancer.server.port=8069"
+
+networks:
+  traefik:
+    name: gitlab_backend
+    external: true
+  internal:
+    driver: bridge
+
+volumes:
+  salezrace-db-data:
+  salezrace-web-data:

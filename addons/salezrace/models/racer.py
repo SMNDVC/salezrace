@@ -43,6 +43,14 @@ class SalezRaceRacer(models.Model):
         store=True,
         help="Computed as finish_time - start_time in mm:ss.",
     )
+    # Catalog Many2one = Odoo-native autocomplete on Registration.
+    # Char `email` stays for imports/tests and is kept in sync with email_id.
+    email_id = fields.Many2one(
+        "salezrace.email",
+        string="Contact Address (Email)",
+        ondelete="set null",
+        index=True,
+    )
     email = fields.Char()
     search_key = fields.Char(
         string="Search Key",
@@ -155,6 +163,23 @@ class SalezRaceRacer(models.Model):
     # -----------------------
     # CRUD
     # -----------------------
+    @api.model
+    def _sync_email_vals(self, vals: dict) -> None:
+        """Keep email Char and email_id Many2one aligned."""
+        if "email_id" in vals:
+            email_id = vals.get("email_id")
+            if email_id:
+                email_rec = self.env["salezrace.email"].browse(email_id)
+                vals["email"] = email_rec.email or False
+            else:
+                vals["email"] = False
+        elif "email" in vals and "email_id" not in vals:
+            email_str = vals.get("email")
+            if email_str:
+                vals["email_id"] = self.env["salezrace.email"].get_or_create(email_str).id
+            else:
+                vals["email_id"] = False
+
     @api.model_create_multi
     def create(self, vals_list: List[dict]) -> "SalezRaceRacer":
         """Create racers with validation:
@@ -163,6 +188,7 @@ class SalezRaceRacer(models.Model):
         - Validate integer and non-negative.
         """
         for vals in vals_list:
+            self._sync_email_vals(vals)
             if "racer_no" not in vals or vals.get("racer_no") in (None, ""):
                 vals["racer_no"] = 0
             try:
@@ -176,6 +202,7 @@ class SalezRaceRacer(models.Model):
         return recs
 
     def write(self, vals: dict) -> bool:
+        self._sync_email_vals(vals)
         res = super().write(vals)
         self._check_racer_no_unique_nonzero()
         return res
@@ -268,6 +295,15 @@ class SalezRaceRacer(models.Model):
         if self.start_time:
             raise UserError(_("This racer has already started."))
         self.write({"start_time": fields.Datetime.now()})
+        # Notify the kiosk + other Start screens that this racer is now on-track.
+        self.env["salezrace.kiosk"]._sendone(
+            {
+                "type": "started",
+                "racer_id": self.id,
+                "racer_no": self.racer_no,
+                "start_time": fields.Datetime.to_string(self.start_time),
+            }
+        )
 
     def action_finish_now(self) -> None:
         """Mark this racer as finished at server time 'now'."""
