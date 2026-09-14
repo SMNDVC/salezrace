@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 from __future__ import annotations
 
+import re
+
 from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError
 
@@ -23,7 +25,7 @@ class SalezRaceRaceConfig(models.Model):
         "config_id",
         string="Age Buckets",
         copy=False,
-        help="Defines age buckets used to compute racer categories (MU6/M6/... FU6/F6/...).",
+        help="Defines age buckets used to compute racer categories (M/F + bucket code).",
     )
     checkpoint_ids = fields.One2many(
         "salezrace.checkpoint",
@@ -77,30 +79,23 @@ class SalezRaceAgeBucket(models.Model):
     _name = "salezrace.age.bucket"
     _description = "SalezRace Age Bucket"
     _order = "config_id, sequence"
+    _rec_name = "code"
 
-    code = fields.Selection(
-        selection=[
-            ("U6", "U6"),
-            ("6", "6"),
-            ("10", "10"),
-            ("14", "14"),
-            ("18", "18"),
-            ("31", "31"),
-            ("45", "45"),
-        ],
+    code = fields.Char(
         required=True,
-        readonly=False,
-        help="Bucket code used to compose categories (M/F + code).",
+        index=True,
+        help="Bucket code used to compose categories (M/F + code). "
+             "Auto-suggested from age range; override anytime.",
     )
     sequence = fields.Integer(default=10)
     age_from = fields.Integer(required=True, default=0)
     age_to = fields.Integer(
         required=False,
-        help="Inclusive upper bound. Leave empty for open-ended (e.g. 45+).",
+        help="Inclusive upper bound. Leave empty for open-ended (e.g. 50+).",
     )
     dashboard_label = fields.Char(
         required=True,
-        help="Label shown on the dashboard (e.g. '< 6', '18-30', '45+').",
+        help="Label shown on the dashboard (e.g. '< 6', '18-29', '50+').",
     )
 
     config_id = fields.Many2one(
@@ -115,6 +110,50 @@ class SalezRaceAgeBucket(models.Model):
         ("age_bucket_code_uniq_per_config", "unique(config_id, code)", "Bucket code must be unique per config."),
     ]
 
+    @api.model
+    def suggest_code(self, age_from, age_to):
+        """Derive a bucket code from the age range.
+
+        Rules:
+        - Open lower bound (age_from <= 0) + closed upper → ``U{age_to+1}`` (e.g. 0-5 → U6)
+        - Otherwise → ``str(age_from)`` (e.g. 18-29 → 18, 50+ → 50)
+        """
+        age_from = int(age_from or 0)
+        age_to = age_to if age_to not in (None, False, "") else None
+        if age_to is not None:
+            age_to = int(age_to)
+
+        if age_from <= 0:
+            if age_to is not None and age_to > 0:
+                return f"U{age_to + 1}"
+            return "U0"
+        return str(age_from)
+
+    @api.model
+    def suggest_dashboard_label(self, age_from, age_to):
+        """Derive a human label from the age range."""
+        age_from = int(age_from or 0)
+        age_to = age_to if age_to not in (None, False, "") else None
+        if age_to is not None:
+            age_to = int(age_to)
+
+        if age_from <= 0:
+            if age_to is not None:
+                return f"< {age_to + 1}"
+            return "< ?"
+        if age_to in (None, False, 0):
+            return f"{age_from}+"
+        return f"{age_from}-{age_to}"
+
+    @api.onchange("age_from", "age_to")
+    def _onchange_ages_suggest_code_and_label(self):
+        """Suggest code + label when ages change; only fill empty code/label."""
+        suggested = self.suggest_code(self.age_from, self.age_to)
+        if not self.code:
+            self.code = suggested
+        if not self.dashboard_label:
+            self.dashboard_label = self.suggest_dashboard_label(self.age_from, self.age_to)
+
     @api.constrains("age_from", "age_to", "code")
     def _check_age_range(self):
         for rec in self:
@@ -123,17 +162,41 @@ class SalezRaceAgeBucket(models.Model):
             if rec.age_to not in (None, False, 0):
                 if rec.age_to < rec.age_from:
                     raise ValidationError(_("age_to must be >= age_from."))
+            code = (rec.code or "").strip()
+            if not code:
+                raise ValidationError(_("Bucket code is required."))
+            if not re.match(r"^[A-Za-z0-9]+$", code):
+                raise ValidationError(
+                    _("Bucket code must be alphanumeric (got %r).") % code
+                )
 
-    @api.model
-    def create(self, vals):
-        rec = super().create(vals)
-        rec.config_id._bump_racer_category_revision()
-        return rec
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get("code"):
+                vals["code"] = self.suggest_code(
+                    vals.get("age_from", 0), vals.get("age_to")
+                )
+            if not vals.get("dashboard_label"):
+                vals["dashboard_label"] = self.suggest_dashboard_label(
+                    vals.get("age_from", 0), vals.get("age_to")
+                )
+            if vals.get("code"):
+                vals["code"] = str(vals["code"]).strip()
+        recs = super().create(vals_list)
+        for config in recs.mapped("config_id"):
+            config._bump_racer_category_revision()
+        return recs
 
     def write(self, vals):
+        if "code" in vals and vals["code"]:
+            vals = dict(vals, code=str(vals["code"]).strip())
         res = super().write(vals)
-        if any(k in vals for k in ("sequence", "age_from", "age_to", "dashboard_label", "code", "config_id")):
-            self.config_id._bump_racer_category_revision()
+        if any(
+            k in vals
+            for k in ("sequence", "age_from", "age_to", "dashboard_label", "code", "config_id")
+        ):
+            self.mapped("config_id")._bump_racer_category_revision()
         return res
 
     def unlink(self):
@@ -141,4 +204,3 @@ class SalezRaceAgeBucket(models.Model):
         res = super().unlink()
         configs._bump_racer_category_revision()
         return res
-

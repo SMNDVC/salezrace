@@ -82,9 +82,10 @@ class TestCategory(SalezRaceCase):
         (6, "6"), (9, "6"),
         (10, "10"), (13, "10"),
         (14, "14"), (17, "14"),
-        (18, "18"), (30, "18"),
-        (31, "31"), (44, "31"),
-        (45, "45"), (70, "45"),
+        (18, "18"), (29, "18"),
+        (30, "30"), (39, "30"),
+        (40, "40"), (49, "40"),
+        (50, "50"), (70, "50"),
     ]
 
     def test_male_categories_all_boundaries(self):
@@ -103,7 +104,7 @@ class TestCategory(SalezRaceCase):
         racer = self.make_racer(1, age=8, gender="male")
         self.assertEqual(racer.category, "M6")
         racer.write({"age": 40})
-        self.assertEqual(racer.category, "M31")
+        self.assertEqual(racer.category, "M40")
 
     def test_category_recomputes_on_gender_change(self):
         racer = self.make_racer(1, age=20, gender="male")
@@ -114,6 +115,20 @@ class TestCategory(SalezRaceCase):
         # Documents current behavior: age 0 is falsy -> no category.
         racer = self.make_racer(1, age=0)
         self.assertFalse(racer.category)
+
+    def test_bucket_code_auto_suggested_and_customizable(self):
+        Bucket = self.env["salezrace.age.bucket"]
+        self.assertEqual(Bucket.suggest_code(0, 5), "U6")
+        self.assertEqual(Bucket.suggest_code(30, 39), "30")
+        self.assertEqual(Bucket.suggest_code(50, False), "50")
+        # Custom override on an existing bucket recomputes racer categories.
+        b30 = Bucket.search([("code", "=", "30")], limit=1)
+        self.assertTrue(b30)
+        b30.write({"code": "THIRTIES"})
+        racer = self.make_racer(900, age=35, gender="male")
+        self.assertEqual(racer.category, "MTHIRTIES")
+        b30.write({"code": "30"})
+        self.assertEqual(racer.category, "M30")
 
 
 class TestNumbering(SalezRaceCase):

@@ -14,7 +14,7 @@ from .common import BASE_TIME, SalezRaceCase
 
 AGE_BUCKETS = [
     (0, 5, "U6"), (6, 9, "6"), (10, 13, "10"), (14, 17, "14"),
-    (18, 30, "18"), (31, 44, "31"), (45, 120, "45"),
+    (18, 29, "18"), (30, 39, "30"), (40, 49, "40"), (50, 120, "50"),
 ]
 
 
@@ -153,7 +153,7 @@ class TestDashboardInvariants(SalezRaceCase):
                         age=age, gender=gender,
                     )
         pairs = self.Racer.get_dashboard_data()
-        self.assertEqual(len(pairs), 7)
+        self.assertEqual(len(pairs), 8)
         for pair in pairs:
             for side in ("male", "female"):
                 rows = [r for r in pair[side]["racers"] if r]

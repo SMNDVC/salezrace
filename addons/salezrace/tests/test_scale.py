@@ -7,12 +7,12 @@ from odoo.exceptions import ValidationError
 from .common import BASE_TIME, SalezRaceCase
 
 RACER_COUNT = 400
-# Ages cycle through every bucket; combined with alternating gender this
-# covers all 14 categories roughly evenly.
-AGES = [3, 7, 11, 15, 20, 35, 50]
+# Ages cycle through every bucket; gender flips every full age cycle so
+# all 16 categories are represented.
+AGES = [3, 7, 11, 15, 20, 35, 45, 55]
 ALL_CATEGORIES = [
-    "MU6", "M6", "M10", "M14", "M18", "M31", "M45",
-    "FU6", "F6", "F10", "F14", "F18", "F31", "F45",
+    "MU6", "M6", "M10", "M14", "M18", "M30", "M40", "M50",
+    "FU6", "F6", "F10", "F14", "F18", "F30", "F40", "F50",
 ]
 
 
@@ -20,11 +20,12 @@ class TestScale400(SalezRaceCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        n_ages = len(AGES)
         vals_list = [
             cls.racer_vals(
                 i,
-                age=AGES[i % len(AGES)],
-                gender="male" if i % 2 == 0 else "female",
+                age=AGES[i % n_ages],
+                gender="male" if (i // n_ages) % 2 == 0 else "female",
             )
             for i in range(RACER_COUNT)
         ]
@@ -86,7 +87,7 @@ class TestScale400(SalezRaceCase):
     def test_dashboard_at_scale(self):
         self._run_race()
         pairs = self.Racer.get_dashboard_data()
-        self.assertEqual(len(pairs), 7)
+        self.assertEqual(len(pairs), 8)
 
         all_rows = []
         for pair in pairs:

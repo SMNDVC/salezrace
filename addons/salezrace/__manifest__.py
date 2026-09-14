@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "SalezRace",
-    "version": "17.0.1.1.0",
+    "version": "17.0.1.2.0",
     "category": "Tools",
     "summary": "Simple race organizer: Registration, Start, Finish",
     "description": "Register racers, start them, and log/assign finish times.",

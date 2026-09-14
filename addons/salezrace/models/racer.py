@@ -84,79 +84,104 @@ class SalezRaceRacer(models.Model):
         ]
 
 
+    # Dynamic Selection built from age-bucket codes (M/F + code).
+    # Must stay Selection/Many2one for the Registration searchpanel.
     category = fields.Selection(
-        selection=[
-            # Male categories
-            ("MU6", "MU6"),
-            ("M6", "M6"),
-            ("M10", "M10"),
-            ("M14", "M14"),
-            ("M18", "M18"),
-            ("M31", "M31"),
-            ("M45", "M45"),
-            # Female categories
-            ("FU6", "FU6"),
-            ("F6", "F6"),
-            ("F10", "F10"),
-            ("F14", "F14"),
-            ("F18", "F18"),
-            ("F31", "F31"),
-            ("F45", "F45"),
-        ],
+        selection="_selection_category",
         string="Category",
         compute="_compute_category",
         store=True,
         index=True,
-        help="Computed race category like MU6, M6, M10... or FU6, F6, F10... based on age and gender.",
+        help="Computed race category (M/F + bucket code) from age and gender.",
     )
+
+    @api.model
+    def _selection_category(self):
+        """Category options = M/F × current age-bucket codes (plus any stored leftovers)."""
+        config = self.env["salezrace.race.config"].get_active()
+        codes = []
+        if config and config.age_bucket_ids:
+            codes = [c for c in config.age_bucket_ids.sorted("sequence").mapped("code") if c]
+        else:
+            AgeBucket = self.env["salezrace.age.bucket"]
+            for age_from, age_to in [
+                (0, 5), (6, 9), (10, 13), (14, 17),
+                (18, 29), (30, 39), (40, 49), (50, None),
+            ]:
+                codes.append(AgeBucket.suggest_code(age_from, age_to))
+
+        opts = []
+        seen = set()
+        for code in codes:
+            for prefix in ("M", "F"):
+                key = f"{prefix}{code}"
+                if key not in seen:
+                    opts.append((key, key))
+                    seen.add(key)
+
+        # Keep orphan stored values selectable so history still displays.
+        self.env.cr.execute(
+            """
+            SELECT 1 FROM information_schema.tables
+             WHERE table_schema = 'public' AND table_name = 'salezrace_racer'
+            """
+        )
+        if self.env.cr.fetchone():
+            self.env.cr.execute(
+                """
+                SELECT DISTINCT category
+                  FROM salezrace_racer
+                 WHERE category IS NOT NULL AND category != ''
+                """
+            )
+            for (cat,) in self.env.cr.fetchall():
+                if cat not in seen:
+                    opts.append((cat, cat))
+                    seen.add(cat)
+        return opts
 
     @api.depends("age", "gender", "bucket_config_revision")
     def _compute_category(self):
-        config = self.env["salezrace.race.config"].search([], limit=1)
-        buckets = config.age_bucket_ids.sorted("sequence") if config else []
+        config = self.env["salezrace.race.config"].get_active()
+        buckets = config.age_bucket_ids.sorted("sequence") if config else self.env["salezrace.age.bucket"]
 
-        def bucket(age: int) -> str | None:
+        def bucket_code(age: int) -> str | None:
             if age is None:
                 return None
-
-            # Config-driven bucketing (manager-editable)
-            if buckets:
-                for b in buckets:
-                    age_to = b.age_to
-                    if age_to not in (None, False, 0):
-                        if b.age_from <= age <= age_to:
-                            return b.code
-                    else:
-                        if age >= b.age_from:
-                            return b.code
+            if not buckets:
+                AgeBucket = self.env["salezrace.age.bucket"]
+                defaults = [
+                    (0, 5), (6, 9), (10, 13), (14, 17),
+                    (18, 29), (30, 39), (40, 49), (50, None),
+                ]
+                for age_from, age_to in defaults:
+                    if age_to is None:
+                        if age >= age_from:
+                            return AgeBucket.suggest_code(age_from, age_to)
+                    elif age_from <= age <= age_to:
+                        return AgeBucket.suggest_code(age_from, age_to)
                 return None
 
-            # Fallback to legacy defaults (should disappear once config is installed)
-            if age < 6:
-                return "U6"
-            if 6 <= age <= 9:
-                return "6"
-            if 10 <= age <= 13:
-                return "10"
-            if 14 <= age <= 17:
-                return "14"
-            if 18 <= age <= 30:
-                return "18"
-            if 31 <= age <= 44:
-                return "31"
-            return "45"  # 45+
+            for b in buckets:
+                age_to = b.age_to
+                if age_to not in (None, False, 0):
+                    if b.age_from <= age <= age_to:
+                        return b.code
+                else:
+                    if age >= b.age_from:
+                        return b.code
+            return None
 
         for rec in self:
             if not rec.age or not rec.gender:
                 rec.category = False
                 continue
 
-            b = bucket(rec.age)
+            b = bucket_code(rec.age)
             if not b:
                 rec.category = False
                 continue
 
-            # prefix male/female
             prefix = "M" if rec.gender == "male" else "F"
             rec.category = f"{prefix}{b}"
 
@@ -543,29 +568,27 @@ class SalezRaceRacer(models.Model):
                 racer_data['overall_rank'] = rank
                 category_groups[racer.category].append(racer_data)
 
-        category_pair_order = [
-            ("MU6", "FU6"),
-            ("M6", "F6"),
-            ("M10", "F10"),
-            ("M14", "F14"),
-            ("M18", "F18"),
-            ("M31", "F31"),
-            ("M45", "F45"),
-        ]
-
-        # Legacy defaults (also used when config is partially edited)
-        category_ages = {
-            "U6": "< 6",
-            "6": "6-9",
-            "10": "10-13",
-            "14": "14-17",
-            "18": "18-30",
-            "31": "31-44",
-            "45": "45+",
-        }
-        config = self.env["salezrace.race.config"].search([], limit=1)
-        if config and config.age_bucket_ids:
-            category_ages.update({b.code: b.dashboard_label for b in config.age_bucket_ids})
+        # Pair order + age labels come from config age buckets (by sequence).
+        config = self.env["salezrace.race.config"].get_active()
+        buckets = config.age_bucket_ids.sorted("sequence") if config else self.env["salezrace.age.bucket"]
+        if buckets:
+            category_pair_order = [
+                (f"M{b.code}", f"F{b.code}") for b in buckets
+            ]
+            category_ages = {b.code: b.dashboard_label for b in buckets}
+        else:
+            # Fallback if config has no buckets yet
+            AgeBucket = self.env["salezrace.age.bucket"]
+            defaults = [
+                (0, 5), (6, 9), (10, 13), (14, 17),
+                (18, 29), (30, 39), (40, 49), (50, None),
+            ]
+            category_pair_order = []
+            category_ages = {}
+            for age_from, age_to in defaults:
+                code = AgeBucket.suggest_code(age_from, age_to)
+                category_pair_order.append((f"M{code}", f"F{code}"))
+                category_ages[code] = AgeBucket.suggest_dashboard_label(age_from, age_to)
 
         category_pairs = []
         for male_cat, female_cat in category_pair_order:
@@ -576,10 +599,20 @@ class SalezRaceRacer(models.Model):
                 male_racers.append({})
             while len(female_racers) < 3:
                 female_racers.append({})
-            
+
+            # Strip the gender prefix: M18 → 18, MU6 → U6, F50 → 50
+            bucket_code = male_cat[1:] if male_cat else ""
             category_pairs.append({
-                'male': { 'category': male_cat, 'racers': male_racers, 'age_range': category_ages.get(male_cat[1:], '') },
-                'female': { 'category': female_cat, 'racers': female_racers, 'age_range': category_ages.get(female_cat[1:], '') },
+                "male": {
+                    "category": male_cat,
+                    "racers": male_racers,
+                    "age_range": category_ages.get(bucket_code, ""),
+                },
+                "female": {
+                    "category": female_cat,
+                    "racers": female_racers,
+                    "age_range": category_ages.get(bucket_code, ""),
+                },
             })
 
         return category_pairs

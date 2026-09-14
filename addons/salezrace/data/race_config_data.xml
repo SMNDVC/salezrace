@@ -6,7 +6,7 @@
             <field name="revision">1</field>
         </record>
 
-        <!-- Default buckets (codes are fixed; manager changes age ranges + labels) -->
+        <!-- Default buckets. Codes are free Char (auto-suggested from ages; editable). -->
         <record id="age_bucket_u6" model="salezrace.age.bucket">
             <field name="config_id" ref="salezrace.race_config_default"/>
             <field name="sequence">1</field>
@@ -48,26 +48,34 @@
             <field name="sequence">5</field>
             <field name="code">18</field>
             <field name="age_from">18</field>
-            <field name="age_to">30</field>
-            <field name="dashboard_label">18-30</field>
+            <field name="age_to">29</field>
+            <field name="dashboard_label">18-29</field>
         </record>
 
-        <record id="age_bucket_31" model="salezrace.age.bucket">
+        <record id="age_bucket_30" model="salezrace.age.bucket">
             <field name="config_id" ref="salezrace.race_config_default"/>
             <field name="sequence">6</field>
-            <field name="code">31</field>
-            <field name="age_from">31</field>
-            <field name="age_to">44</field>
-            <field name="dashboard_label">31-44</field>
+            <field name="code">30</field>
+            <field name="age_from">30</field>
+            <field name="age_to">39</field>
+            <field name="dashboard_label">30-39</field>
         </record>
 
-        <record id="age_bucket_45" model="salezrace.age.bucket">
+        <record id="age_bucket_40" model="salezrace.age.bucket">
             <field name="config_id" ref="salezrace.race_config_default"/>
             <field name="sequence">7</field>
-            <field name="code">45</field>
-            <field name="age_from">45</field>
-            <field name="dashboard_label">45+</field>
+            <field name="code">40</field>
+            <field name="age_from">40</field>
+            <field name="age_to">49</field>
+            <field name="dashboard_label">40-49</field>
+        </record>
+
+        <record id="age_bucket_50" model="salezrace.age.bucket">
+            <field name="config_id" ref="salezrace.race_config_default"/>
+            <field name="sequence">8</field>
+            <field name="code">50</field>
+            <field name="age_from">50</field>
+            <field name="dashboard_label">50+</field>
         </record>
     </data>
 </odoo>
-

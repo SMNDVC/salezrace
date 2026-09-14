@@ -25,7 +25,7 @@ GOLDEN_PATH = os.path.join(os.path.dirname(__file__), "golden",
 
 # Same list used to build the golden fixture — do not change without
 # regenerating the JSON from 6473215.
-AGES = [3, 5, 6, 9, 10, 13, 14, 17, 18, 30, 31, 44, 45, 70, 100]
+AGES = [3, 5, 6, 9, 10, 13, 14, 17, 18, 29, 30, 39, 40, 49, 50, 70, 100]
 
 
 def _strip_id(dashboard):
@@ -231,9 +231,16 @@ class TestGoldenScenario(SalezRaceCase):
         return json.loads(json.dumps(obj, default=str, sort_keys=True))
 
     def test_replay_matches_golden_fixture(self):
+        produced = self._canonical(self._run_scenario())
+        regenerate = os.environ.get("SALEZRACE_REGEN_GOLDEN") == "1"
+        if regenerate:
+            with open(GOLDEN_PATH, "w", encoding="utf-8") as fh:
+                json.dump(produced, fh, indent=2, sort_keys=True)
+                fh.write("\n")
+            return
+
         with open(GOLDEN_PATH, "r", encoding="utf-8") as fh:
             golden = json.load(fh)
-        produced = self._canonical(self._run_scenario())
 
         # Compare per-key first for readable failures, then whole blob.
         for key in sorted(golden.keys()):

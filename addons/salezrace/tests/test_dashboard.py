@@ -8,7 +8,7 @@ from .common import BASE_TIME, SalezRaceCase
 
 PAIR_ORDER = [
     ("MU6", "FU6"), ("M6", "F6"), ("M10", "F10"), ("M14", "F14"),
-    ("M18", "F18"), ("M31", "F31"), ("M45", "F45"),
+    ("M18", "F18"), ("M30", "F30"), ("M40", "F40"), ("M50", "F50"),
 ]
 
 
@@ -22,8 +22,8 @@ class TestDashboard(SalezRaceCase):
                                     age=20, gender="male")
             for i in range(1, 6)
         ]
-        # F31: two finishers, slower
-        cls.f31 = [
+        # F30: two finishers, slower (age 35 falls in 30-39)
+        cls.f30 = [
             cls.make_finished_racer(10 + i, racer_no=10 + i,
                                     duration_seconds=(30 + i) * 60,
                                     age=35, gender="female")
@@ -33,9 +33,9 @@ class TestDashboard(SalezRaceCase):
         cls.dnf = cls.make_racer(99, racer_no=99, age=20, gender="male")
         cls.dnf.write({"start_time": BASE_TIME})
 
-    def test_structure_has_all_seven_pairs(self):
+    def test_structure_has_all_eight_pairs(self):
         pairs = self.Racer.get_dashboard_data()
-        self.assertEqual(len(pairs), 7)
+        self.assertEqual(len(pairs), 8)
         for pair, (male_cat, female_cat) in zip(pairs, PAIR_ORDER):
             self.assertEqual(pair["male"]["category"], male_cat)
             self.assertEqual(pair["female"]["category"], female_cat)
@@ -44,8 +44,10 @@ class TestDashboard(SalezRaceCase):
 
     def test_age_range_labels(self):
         pairs = self.Racer.get_dashboard_data()
-        self.assertEqual(pairs[4]["male"]["age_range"], "18-30")
-        self.assertEqual(pairs[5]["female"]["age_range"], "31-44")
+        self.assertEqual(pairs[4]["male"]["age_range"], "18-29")
+        self.assertEqual(pairs[5]["female"]["age_range"], "30-39")
+        self.assertEqual(pairs[6]["male"]["age_range"], "40-49")
+        self.assertEqual(pairs[7]["female"]["age_range"], "50+")
         self.assertEqual(pairs[0]["male"]["age_range"], "< 6")
 
     def test_top3_per_category_fastest_first(self):
@@ -56,17 +58,17 @@ class TestDashboard(SalezRaceCase):
 
     def test_partial_category_padded_with_empty_rows(self):
         pairs = self.Racer.get_dashboard_data()
-        f31_rows = pairs[5]["female"]["racers"]
-        self.assertEqual([r.get("final_time") for r in f31_rows[:2]],
+        f30_rows = pairs[5]["female"]["racers"]
+        self.assertEqual([r.get("final_time") for r in f30_rows[:2]],
                          ["31:00", "32:00"])
-        self.assertEqual(f31_rows[2], {})
+        self.assertEqual(f30_rows[2], {})
 
     def test_overall_top3_annotated(self):
         pairs = self.Racer.get_dashboard_data()
         m18_rows = pairs[4]["male"]["racers"]
         self.assertEqual([r["overall_rank"] for r in m18_rows], [1, 2, 3])
-        f31_rows = pairs[5]["female"]["racers"]
-        self.assertEqual([r["overall_rank"] for r in f31_rows[:2]], [0, 0])
+        f30_rows = pairs[5]["female"]["racers"]
+        self.assertEqual([r["overall_rank"] for r in f30_rows[:2]], [0, 0])
 
     def test_unfinished_racers_excluded(self):
         pairs = self.Racer.get_dashboard_data()

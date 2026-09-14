@@ -69,14 +69,16 @@
                     <sheet>
                         <group>
                             <field name="sequence"/>
-                            <field name="code"/>
+                            <field name="code"
+                                     placeholder="auto from ages"/>
                         </group>
                         <group>
                             <field name="age_from"/>
                             <field name="age_to"/>
                         </group>
                         <group>
-                            <field name="dashboard_label"/>
+                            <field name="dashboard_label"
+                                     placeholder="auto from ages"/>
                         </group>
                     </sheet>
                 </form>
