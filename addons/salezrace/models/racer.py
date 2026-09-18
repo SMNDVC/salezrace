@@ -98,12 +98,12 @@ class SalezRaceRacer(models.Model):
     @api.model
     def _selection_category(self):
         """Category options = M/F × current age-bucket codes (plus any stored leftovers)."""
-        config = self.env["salezrace.race.config"].get_active()
+        config = self.env["salezrace.race.config"].sudo().get_active()
         codes = []
         if config and config.age_bucket_ids:
             codes = [c for c in config.age_bucket_ids.sorted("sequence").mapped("code") if c]
         else:
-            AgeBucket = self.env["salezrace.age.bucket"]
+            AgeBucket = self.env["salezrace.age.bucket"].sudo()
             for age_from, age_to in [
                 (0, 5), (6, 9), (10, 13), (14, 17),
                 (18, 29), (30, 39), (40, 49), (50, None),
@@ -142,8 +142,12 @@ class SalezRaceRacer(models.Model):
 
     @api.depends("age", "gender", "bucket_config_revision")
     def _compute_category(self):
-        config = self.env["salezrace.race.config"].get_active()
-        buckets = config.age_bucket_ids.sorted("sequence") if config else self.env["salezrace.age.bucket"]
+        config = self.env["salezrace.race.config"].sudo().get_active()
+        buckets = (
+            config.age_bucket_ids.sorted("sequence")
+            if config
+            else self.env["salezrace.age.bucket"]
+        )
 
         def bucket_code(age: int) -> str | None:
             if age is None:
@@ -569,8 +573,12 @@ class SalezRaceRacer(models.Model):
                 category_groups[racer.category].append(racer_data)
 
         # Pair order + age labels come from config age buckets (by sequence).
-        config = self.env["salezrace.race.config"].get_active()
-        buckets = config.age_bucket_ids.sorted("sequence") if config else self.env["salezrace.age.bucket"]
+        config = self.env["salezrace.race.config"].sudo().get_active()
+        buckets = (
+            config.age_bucket_ids.sorted("sequence")
+            if config
+            else self.env["salezrace.age.bucket"]
+        )
         if buckets:
             category_pair_order = [
                 (f"M{b.code}", f"F{b.code}") for b in buckets

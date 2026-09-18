@@ -12,6 +12,13 @@ salezrace_checkpoint_access_manager,Manager on checkpoint,model_salezrace_checkp
 salezrace_checkpoint_access_pause,Pause on checkpoint,model_salezrace_checkpoint,salezrace.group_salezrace_pause,1,0,0,0
 
 salezrace_race_config_access_manager,Race config on config,model_salezrace_race_config,salezrace.group_salezrace_manager,1,1,1,1
+salezrace_race_config_access_registration,Registration read race config,model_salezrace_race_config,salezrace.group_salezrace_registration,1,0,0,0
+salezrace_race_config_access_startfinish,Start/Finish read race config,model_salezrace_race_config,salezrace.group_salezrace_start_finish,1,0,0,0
+salezrace_race_config_access_pause,Pause read race config,model_salezrace_race_config,salezrace.group_salezrace_pause,1,0,0,0
 salezrace_age_bucket_access_manager,Age bucket on age bucket,model_salezrace_age_bucket,salezrace.group_salezrace_manager,1,1,1,1
+salezrace_age_bucket_access_registration,Registration read age bucket,model_salezrace_age_bucket,salezrace.group_salezrace_registration,1,0,0,0
+salezrace_age_bucket_access_startfinish,Start/Finish read age bucket,model_salezrace_age_bucket,salezrace.group_salezrace_start_finish,1,0,0,0
+salezrace_age_bucket_access_pause,Pause read age bucket,model_salezrace_age_bucket,salezrace.group_salezrace_pause,1,0,0,0
 salezrace_email_access_registration,Registration on email,model_salezrace_email,salezrace.group_salezrace_registration,1,1,1,0
 salezrace_email_access_manager,Manager on email,model_salezrace_email,salezrace.group_salezrace_manager,1,1,1,1
+salezrace_email_access_startfinish,Start/Finish read email,model_salezrace_email,salezrace.group_salezrace_start_finish,1,0,0,0
